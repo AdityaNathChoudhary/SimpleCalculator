@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <style>
+        html,body{
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    background-color:hsl(0, 0%, 40%);
+    height:100vh;
+}
+.calculator{
+    background-color:black ;
+    width:max-content;
+    overflow:hidden;
+    border-radius: 10px;
+    box-shadow:0px 2px 10px 10px black;
+}
+button{
+    height:50px;
+    width:50px;
+    border-radius:50px;
+    border:none;
+    background-color: hsl(0, 0%, 70%);
+    font-size:larger;
+    cursor:pointer;
+    font-family:Arial, Helvetica, sans-serif;
+    font-weight: bold;
+}
+.keys{
+    display:grid;
+    grid-template-columns: repeat(4,1fr);
+    gap:10px;
+    padding:10px;
+}
+#display{
+ width:252px;
+ height:50px;
+ background-color: hsl(0, 0%, 20%);
+ font-size:x-large;
+ color:white;
+ text-align:right;
+     font-family:Arial, Helvetica, sans-serif;
+     font-weight: bold;
+}
+button:hover{
+    background-color: hsl(0, 0%, 90%);
+}
+button:active{
+    background-color: hsl(0, 0%, 99%);
+}
+#operations{
+    background-color:orange;
+}
+#operations:hover{
+    background-color:hsl(39, 100%, 70%);
+}
+#operations:active{
+    background-color:hsl(39, 100%, 80%);
+}
+#display::placeholder{
+    color:white;
+    font-family: Arial, sans-serif;
+    font-size:xx-large;
+    font-weight: bold;
+}
+    </style>
+</head>
+<body>
+    
+    <div class="calculator">
+        <input id="display" placeholder="0" readonly>
+        <div class="keys">
+            <button id='operations' onclick="appendToDisplay('+') ">+</button>
+             <button onclick="appendToDisplay('7')">7</button>
+              <button onclick="appendToDisplay('8')">8</button>
+               <button onclick="appendToDisplay('9')">9</button>
+                <button id='operations' onclick="appendToDisplay('-')">-</button>
+                 <button onclick="appendToDisplay('4')">4</button>
+                  <button onclick="appendToDisplay('5')">5</button>
+                   <button onclick="appendToDisplay('6')">6</button>
+                    <button  id='operations' onclick="appendToDisplay('*')">*</button>
+                     <button onclick="appendToDisplay('1')">1</button>
+                      <button onclick="appendToDisplay('2')">2</button>
+                       <button onclick="appendToDisplay('3')">3</button>
+                        <button  id='operations' onclick="appendToDisplay('/')">/</button>
+                         <button onclick="appendToDisplay('0')">0</button>
+                       <button onclick="appendToDisplay('.')">.</button>
+                        <button onclick="calculate()">=</button>
+                        <button id ="operations"onclick="percentage('/100')">%</button>
+                        <button id='operations' onclick="zero('00')">00</button>
+                         <button id='operations' onclick="clearDisplay()">AC</button>
+                         <button id='operations' onclick="clearchar()">X</button>
+        </div>
+    </div>
+    <script>
+        let display=document.getElementById("display");
+function appendToDisplay(input) 
+{   
+    display.value+=input;
+}
+function zero(input)
+{
+    display.value+=input;
+}
+function percentage(input)
+{   
+    display.value+=input;
+}
+function clearchar()
+{
+    display.value=display.value.substring(0,display.value.length-1);
+}
+function clearDisplay()
+{
+    display.value="";
+}
+function calculate(){
+    display.value=eval(display.value);
+}
+    </script>
+</body>
+</html>
